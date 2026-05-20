@@ -1,0 +1,19 @@
+
+
+
+services:
+  frontend:
+    build: ./sunbet
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+
+  backend:
+    build: ./backend
+    ports:
+      - "4001:4000"
+    environment:
+      - PORT=4000
+    restart: always
